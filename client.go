@@ -178,9 +178,18 @@ func (c *Client) GetQuery(ctx context.Context, queryID string) (*QueryLogRespons
 	return resp, err
 }
 
-func (c *Client) CancelQuery(ctx context.Context, queryID, sessionID string) (*CancelQueryResponse, error) {
+// CancelQuery cancels a query without requiring its session ID.
+// The optional legacy session ID is forwarded only when supplied.
+func (c *Client) CancelQuery(ctx context.Context, queryID string, sessionID ...string) (*CancelQueryResponse, error) {
 	resp := &CancelQueryResponse{}
-	err := c.doJSON(ctx, operationSpec{Name: "cancelQuery", Method: http.MethodDelete, Path: "/query/" + queryID}, url.Values{"session_id": []string{sessionID}}, nil, resp)
+	if len(sessionID) > 1 {
+		return nil, &ConfigurationError{apiErrorBase: apiErrorBase{Message: "CancelQuery accepts at most one legacy session ID", Operation: "cancelQuery"}}
+	}
+	var params url.Values
+	if len(sessionID) == 1 && sessionID[0] != "" {
+		params = url.Values{"session_id": []string{sessionID[0]}}
+	}
+	err := c.doJSON(ctx, operationSpec{Name: "cancelQuery", Method: http.MethodDelete, Path: "/query/" + queryID}, params, nil, resp)
 	return resp, err
 }
 

@@ -119,19 +119,29 @@ fmt.Println(result.Rows, err)
 
 #### `client.GetQuery(ctx, queryID) (*QueryLogResponse, error)`
 
-Fetches the query log for a query ID.
+Fetches the query log for a query ID. HTTP queries use `SessionKindHTTP`. The response
+includes `Threads` and nullable `Fingerprint`, `SessionCatalog`, and `SessionSchema`.
+`Progress` is an embedded optional pointer: when present, `Percentage`,
+`RowsProcessed`, and `TotalRows` are top-level JSON fields. A nil pointer means
+no estimate (for example, a finished query), not zero progress.
+
+A newly submitted query can return 404 until its log is recorded. Callers polling
+for progress should retry that response.
 
 ```go
 queryLog, err := client.GetQuery(ctx, "123e4567-e89b-12d3-a456-426614174000")
 fmt.Println(queryLog, err)
 ```
 
-#### `client.CancelQuery(ctx, queryID, sessionID) (*CancelQueryResponse, error)`
+#### `client.CancelQuery(ctx, queryID) (*CancelQueryResponse, error)`
 
-Cancels a running query for the given session.
+Cancels a running query without needing its session ID. An optional legacy
+`sessionID` argument is still accepted and forwarded for older servers/mocks;
+omit it for the current API. The variadic signature changes the method type,
+so interfaces or stored method values with the old fixed signature must be updated.
 
 ```go
-cancelResp, err := client.CancelQuery(ctx, queryID, sessionID)
+cancelResp, err := client.CancelQuery(ctx, queryID)
 fmt.Println(cancelResp, err)
 ```
 
