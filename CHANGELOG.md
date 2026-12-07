@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- Align the spec pin with v0.14.0: decode and serialize query progress at the top level, preserve query-log thread/fingerprint/session metadata, and expose `SessionKindHTTP`.
+- Cancel queries without a session ID. Existing direct calls with one legacy session ID remain supported; interfaces/method values must adopt the new variadic signature.
+- `QueryLogResponse.Progress` is now embedded and serializes flat rather than under `progress`; keyed struct literals and pointer access remain supported.
+
 ## [1.1.0](https://github.com/altertable-ai/altertable-lakehouse-go/compare/github.com/altertable-ai/altertable-lakehouse-go-v1.0.0...github.com/altertable-ai/altertable-lakehouse-go-v1.1.0) (2026-10-07)
 
 

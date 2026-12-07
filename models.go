@@ -44,7 +44,9 @@ const (
 type SessionKind string
 
 const (
-	SessionKindArrowFlightSQL   SessionKind = "ArrowFlightSQL"
+	SessionKindArrowFlightSQL SessionKind = "ArrowFlightSQL"
+	SessionKindHTTP           SessionKind = "HTTP"
+	// Deprecated: legacy HTTP session kinds are retained for older servers.
 	SessionKindHTTPQuery        SessionKind = "HttpQuery"
 	SessionKindHTTPCancel       SessionKind = "HttpCancel"
 	SessionKindHTTPValidate     SessionKind = "HttpValidate"
@@ -257,10 +259,14 @@ type QueryLogResponse struct {
 	ClientInterface SessionKind `json:"client_interface"`
 	Error           *string     `json:"error"`
 	Stats           *QueryStats `json:"stats"`
-	Progress        *Progress   `json:"progress,omitempty"`
-	Visible         bool        `json:"visible"`
-	RequestedBy     *string     `json:"requested_by"`
-	UserAgent       *string     `json:"user_agent"`
+	*Progress
+	Threads        uint64  `json:"threads"`
+	Fingerprint    *int64  `json:"fingerprint"`
+	SessionCatalog *string `json:"session_catalog"`
+	SessionSchema  *string `json:"session_schema"`
+	Visible        bool    `json:"visible"`
+	RequestedBy    *string `json:"requested_by"`
+	UserAgent      *string `json:"user_agent"`
 }
 
 type CancelQueryResponse struct {
