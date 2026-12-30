@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Documentation
+
+- Align the pinned spec with v0.15.0 and document `4XL` deprecation: the server runs it as `3XL` (128 threads). Preserve existing wire compatibility.
+
 ### Fixed
 
 - Update the testcontainers dependency graph to remove the known `golang.org/x/net/html` parser advisory GO-2024-3333, preserving Go 1.22 and the direct dependency pin. Other dependency advisories remain.

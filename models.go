@@ -12,13 +12,14 @@ import (
 type ComputeSize string
 
 const (
-	ComputeSizeXS   ComputeSize = "XS"
-	ComputeSizeS    ComputeSize = "S"
-	ComputeSizeM    ComputeSize = "M"
-	ComputeSizeL    ComputeSize = "L"
-	ComputeSizeXL   ComputeSize = "XL"
-	ComputeSize2XL  ComputeSize = "2XL"
-	ComputeSize3XL  ComputeSize = "3XL"
+	ComputeSizeXS  ComputeSize = "XS"
+	ComputeSizeS   ComputeSize = "S"
+	ComputeSizeM   ComputeSize = "M"
+	ComputeSizeL   ComputeSize = "L"
+	ComputeSizeXL  ComputeSize = "XL"
+	ComputeSize2XL ComputeSize = "2XL"
+	ComputeSize3XL ComputeSize = "3XL"
+	// Deprecated: use ComputeSize3XL. The server runs 4XL as 3XL (128 threads).
 	ComputeSize4XL  ComputeSize = "4XL"
 	ComputeSizeAuto ComputeSize = "AUTO"
 )
